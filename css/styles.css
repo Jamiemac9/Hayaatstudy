@@ -424,7 +424,9 @@ h1, h2, h3, .logo, .anime-title, .sheet-title, .sb, .flash span, .combo {
   animation: spin 40s linear infinite;
 }
 .hero > * { position: relative; z-index: 1; }
-.hero h1 { text-shadow: 3px 3px 0 var(--sun); }
+.hero h1 { font-family: var(--font); font-weight: 700; font-size: clamp(26px, 5vw, 34px); letter-spacing: 0; color: var(--ink); text-shadow: none; }
+.xp-why, .prize-line { font-size: 15px; margin: 6px 0; color: var(--ink); }
+.prize-line .won { display: inline-block; margin-left: 6px; font-size: 15px; }
 
 /* Anime owl: heavy ink outline and bright eye highlights */
 .hoot .body, .hoot .ear, .hoot .wing, .hoot .eye, .hoot .beak, .hoot .pupil {

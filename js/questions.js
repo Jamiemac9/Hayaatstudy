@@ -115,6 +115,10 @@
         num('The perimeter of a square is 36 cm. How long is one side, in cm?', 9, '36 ÷ 4 sides = 9 cm.'),
         num('Mia had £20. She spent three quarters of it on a book. How many pounds does she have left?', 5, 'One quarter of £20 is £5, so she spent £15 and has £5 left.'),
         num('A recipe needs 250 g of flour for 4 people. How many grams are needed for 10 people?', 625, 'For 1 person: 250 ÷ 4 = 62.5 g. For 10 people: 62.5 × 10 = 625 g.'),
+        num('A bus holds 45 passengers. Three buses are full and 17 passengers are left at the stop. How many passengers are there altogether?', 152, '3 × 45 = 135. Then 135 + 17 = 152.'),
+        num('Jun has 84 stickers. He gives away a quarter of them. How many stickers does he have left?', 63, 'A quarter of 84 is 21. 84 − 21 = 63.'),
+        num('A film starts at 14:20 and lasts 1 hour 45 minutes. At what time does it finish? Give four digits, for example 1305.', 1605, '14:20 + 1 hour is 15:20. Add 45 minutes to get 16:05. Write it as 1605.'),
+        num('A tin of paint covers 6 square metres. How many tins are needed to cover 48 square metres?', 8, '48 ÷ 6 = 8 tins.'),
       ],
     },
     {
@@ -146,6 +150,9 @@
   /* ---------------- READING ---------------- */
   const FAIR = `Maya had waited all week for the science fair, but on Thursday morning the sky turned an odd shade of grey. By lunchtime, thunder rumbled over the school roof. Mr Patel gathered the class in the hall and announced that the fair would move indoors. Maya's stomach fluttered. Her volcano was made from papier-mâché and was far too big to carry in a hurry. Still, she noticed that her friends were smiling. "We can use the gym," said Priya. "Then everyone will see it." Maya took a deep breath and began to carry her volcano, one careful step at a time.`;
   const BEES = `Honeybees are some of the hardest-working insects on Earth. A single colony can contain up to 60,000 bees in summer, and each has a job. Young worker bees clean the hive and feed the larvae. Older bees leave to collect nectar and pollen from flowers. To tell its sisters where the best flowers are, a returning forager performs a dance. The angle of the dance shows the direction of the food, while how long it lasts shows the distance. Without bees, many crops would struggle to produce fruit and seeds, which is why farmers and gardeners value them so much.`;
+
+  const LIGHTHOUSE = `Every evening at six, Mrs Okafor climbed the iron staircase of the lighthouse, her knees complaining at each step. Her cat, Biscuit, always raced ahead, his tail held high like a flag. Far below, the grey sea heaved against the rocks. Tonight the wind was fierce and the clouds hung low. Mrs Okafor lit the great lamp and watched its beam sweep across the water. Somewhere out there, a fishing boat was making its way home. "Not yet, Biscuit," she whispered, though the cat had already curled up beside the lamp, purring as if the storm were nothing at all. Mrs Okafor smiled and kept her eyes on the dark water until the little boat's light appeared at last.`;
+  const WATER = `The water cycle never stops. It begins when the Sun heats water in rivers, lakes and seas. The water turns into vapour and rises into the air, a process called evaporation. As the vapour climbs higher, it cools and turns back into tiny droplets, forming clouds. This is called condensation. When the droplets join together and become too heavy to stay in the sky, they fall as rain, snow or hail. This is precipitation. Some of the water soaks into the ground, while the rest flows back into rivers and seas, ready to begin the cycle again.`;
 
   const READING = [
     {
@@ -181,6 +188,28 @@
       bank: [
         withContext(open('How does Maya change by the end of the passage? Use evidence from the text.', 'She starts out worried, but she takes a deep breath and carries her volcano carefully. She becomes brave and determined.', 'Use a quotation or a clear detail from the text.'), FAIR),
         withContext(open('Why do farmers and gardeners value bees? Use information from the text.', 'Bees help plants and crops to produce fruit and seeds, so farmers and gardeners value them.', 'Look at the last sentence of the passage.'), BEES),
+        withContext(open('In The Lighthouse Cat, why does Mrs Okafor keep her eyes on the water until the end? Use evidence from the text.', 'She is waiting for the fishing boat to come home safely, so she watches for its light until it appears.', 'Point, then evidence, then explain.'), LIGHTHOUSE),
+      ],
+    },
+    {
+      id: 'r-lighthouse', title: 'The Lighthouse Cat', emoji: '🐈', blurb: 'A story about a storm, read closely', lessons: 1, perLesson: 5,
+      bank: [
+        withContext(mc('What time did Mrs Okafor climb the staircase each evening?', 'At six o\'clock', ['At seven o\'clock', 'At noon', 'At midnight'], 'Look at the first sentence of the passage.'), LIGHTHOUSE),
+        withContext(mc('What does the simile "his tail held high like a flag" tell us about Biscuit?', 'He is proud and lively', ['He is tired and slow', 'He is frightened of the storm', 'He is hungry and cross'], 'A simile compares two things using "like" or "as". What does a flag do when it is held high?'), LIGHTHOUSE),
+        withContext(mc('What does the word "heaved" suggest about the sea?', 'It was rough and moving with force', ['It was calm and still', 'It was warm and bright', 'It was shallow and clear'], 'To heave is a big, strong movement, like a chest rising and falling.'), LIGHTHOUSE),
+        withContext(text('What colour is the sea?', ['grey', 'gray'], 'Find the colour word right next to "sea".'), LIGHTHOUSE),
+        withContext(mc('How does Mrs Okafor feel at the end of the passage?', 'Hopeful and relieved', ['Bored and tired', 'Angry and upset', 'Frightened and lonely'], 'Look at what she does at the very end: she smiles and waits for the boat\'s light.'), LIGHTHOUSE),
+        withContext(open('Find one word or phrase that shows the storm is dangerous. Explain how it makes the reader feel.', 'Words such as "fierce" and the sea that "heaved against the rocks" show danger. They make the reader worried for the boat, so the tension builds.', 'Quote the words, then explain the effect on the reader.'), LIGHTHOUSE),
+      ],
+    },
+    {
+      id: 'r-water', title: 'The Water Cycle', emoji: '💧', blurb: 'Non-fiction: key words, facts and explaining', lessons: 1, perLesson: 5,
+      bank: [
+        withContext(mc('What is the name of the process when water turns into vapour and rises?', 'Evaporation', ['Condensation', 'Precipitation', 'Erosion'], 'The text gives the name in the same sentence.'), WATER),
+        withContext(text('What makes the vapour turn back into tiny droplets?', ['cooling', 'it cools', 'cools', 'cooling down', 'it cools down'], 'Look at the sentence about the vapour climbing higher.', ['cool']), WATER),
+        withContext(mc('In the text, "vapour" most nearly means…', 'Water in the form of a gas', ['A salty liquid', 'Frozen ice', 'Dust in the air'], 'Read the words around "vapour": it turns from water and rises into the air.'), WATER),
+        withContext(mc('Why does the text say the water cycle "never stops"?', 'Water keeps moving between the sea, the air and the land', ['The Sun never goes down on it', 'It only happens in summer', 'Rain falls in the same place every day'], 'Look at what the text says happens to the water after it reaches the ground.'), WATER),
+        withContext(open('Explain how clouds form. Use the words evaporation and condensation.', 'The Sun heats water, which evaporates into vapour and rises. As it climbs it cools and condenses into tiny droplets, which group together to form clouds.', 'Go in order: heating, rising, cooling, forming.'), WATER),
       ],
     },
   ];
@@ -245,6 +274,10 @@
         mc('Which word is spelt correctly?', 'rhythm', ['rythm', 'rhythem', 'rythym'], 'Rhythm starts with rh and has a y in the middle.'),
         text('Spell this word: mischievous', ['mischievous'], 'Mis-chie-vous: look for the ie and the ous ending.'),
         text('Spell this word: occasionally', ['occasionally'], 'Oc-ca-sion-al-ly: double c, single s.'),
+        mc('Which word is spelt correctly?', 'government', ['goverment', 'governmant', 'governement'], 'Govern + -ment: the n stays.'),
+        mc('Which word is spelt correctly?', 'interrupt', ['interupt', 'intrupt', 'interrupte'], 'Inter + rupt: two r\'s in the middle.'),
+        mc('Which word is spelt correctly?', 'marvellous', ['marvelous', 'marvellus', 'marvelus'], 'UK spelling keeps the double l: marvel-lous.'),
+        mc('Which word is spelt correctly?', 'queue', ['que', 'kew', 'quew'], 'Queue ends in -ue, and the final e is silent.'),
       ],
     },
     {
@@ -255,6 +288,36 @@
         mc('Which sentence is in the present perfect tense?', 'They have finished their lunch.', ['They finished their lunch.', 'They are finishing their lunch.', 'They will finish their lunch.'], 'The present perfect uses have or has with the past participle.'),
         open('Rewrite this sentence in the passive voice: "Children planted trees in the park."', 'Trees were planted in the park by children.', 'Start with the trees, because they are the thing that has something done to them.'),
         open('Join these two sentences with a relative clause: "The dog barked. The dog lives next door."', 'The dog, which lives next door, barked.', 'Use who, which or that to add information about the dog.'),
+      ],
+    },
+    {
+      id: 'g-punct', title: 'Colons, semi-colons & dashes', emoji: '🔗', blurb: 'Punctuation that joins ideas and adds detail', lessons: 1, perLesson: 4,
+      bank: [
+        mc('Which sentence uses a colon correctly?', 'She had one goal: to win the race.', ['She had one goal to win: the race.', 'She had: one goal to win the race.', 'She had one goal to win the race:'], 'A colon comes after a complete sentence and introduces a list, an explanation or an example.'),
+        mc('Which sentence uses a semi-colon correctly?', 'It was raining; we stayed inside.', ['It was; raining we stayed inside.', 'It was raining; and; we stayed inside.', 'It was raining we stayed; inside.'], 'A semi-colon joins two main clauses that are closely linked and could each stand alone.'),
+        mc('Which sentence uses dashes to add extra information?', 'The dog — which was very muddy — ran inside.', ['The dog — ran inside.', 'The dog which was very muddy — ran inside.', 'The dog — which was very muddy ran inside.'], 'Dashes come in a pair around extra information, so both must be there.'),
+        text('Which punctuation mark joins two main clauses that are closely linked in meaning?', ['semi-colon', 'semicolon', 'semi colon', ';'], 'A semi-colon looks like a full stop with a comma underneath.', ['semi']),
+        open('Rewrite this using a colon: "We needed three things a torch a map and a compass."', 'We needed three things: a torch, a map and a compass.', 'The colon comes after the complete sentence, and the list uses commas.'),
+      ],
+    },
+    {
+      id: 'g-cohesion', title: 'Linking ideas', emoji: '🧵', blurb: 'Adverbials, pronouns and joining ideas', lessons: 1, perLesson: 4,
+      bank: [
+        mc('Which word best links the two sentences? "The bus was late. ___, we walked to school."', 'Therefore', ['Meanwhile', 'Although', 'Despite'], 'Therefore shows a result: the bus was late, so we walked.'),
+        mc('Which pronoun replaces "Priya and Sam" in: "Priya and Sam won. ___ were thrilled."', 'They', ['It', 'She', 'Him'], 'Two people need a plural pronoun.'),
+        mc('Which phrase is an adverbial of time?', 'Every morning', ['under the bridge', 'quickly', 'the tall cat'], 'Adverbials of time say when something happens: yesterday, later, every morning.'),
+        text('Finish the sentence with one word that tells us where: "The birds nested ___."', ['here', 'there', 'nearby', 'outside', 'above', 'below', 'inside', 'somewhere', 'everywhere'], 'Adverbials of place say where something happens.'),
+      ],
+    },
+    {
+      id: 'g-prefix', title: 'Prefixes & suffixes', emoji: '🧩', blurb: 'Build longer words and spell them right', lessons: 1, perLesson: 5,
+      bank: [
+        mc('Which word means "not happy"?', 'unhappy', ['rehappy', 'mishappy', 'subhappy'], 'The prefix un- means "not".'),
+        mc('Which word means "to write again"?', 'rewrite', ['unwrite', 'mistype', 'subwrite'], 'The prefix re- means "again".'),
+        mc('Which word means "to understand wrongly"?', 'misunderstand', ['disunderstand', 'reunderstand', 'ununderstand'], 'The prefix mis- means "wrongly".'),
+        mc('Which word is spelt correctly?', 'dangerous', ['dangerus', 'dangerious', 'dangerouse'], 'The suffix -ous turns danger into dangerous.'),
+        text('Add the suffix -ly to "happy". Write the new word.', ['happily'], 'When a word ends in y after a consonant, change the y to i before -ly.'),
+        mc('Which word is spelt correctly?', 'available', ['avaliable', 'availible', 'availeable'], 'a-vail-able.'),
       ],
     },
   ];

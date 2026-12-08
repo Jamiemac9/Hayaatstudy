@@ -175,6 +175,51 @@
       ],
       example: { q: 'Spell "definitely".', a: 'definitely', how: 'de-fin-ite-ly. Remember "finite" inside it.' },
     },
+    'r-lighthouse': {
+      summary: 'Stories are read closely. The setting, the characters and the exact words the writer picks all carry meaning.',
+      points: [
+        'A simile compares two things using "like" or "as". Ask what picture the comparison gives you.',
+        'Strong verbs and adjectives such as "heaved" and "fierce" create the mood of a scene.',
+        'Look for feelings in what a character does, not only in what they say.',
+      ],
+      example: { q: 'What does "heaved" suggest about the sea?', a: 'It was rough and moving with force', how: 'To heave is a big, strong movement, so the sea is powerful.' },
+    },
+    'r-water': {
+      summary: 'Science texts use key words. Learn each word, then what it describes in the process.',
+      points: [
+        'Topic words such as evaporation and condensation are often the answer to a retrieval question.',
+        'For a tricky word, read the sentence before and after it to work out its meaning.',
+        'For a "how" question, put the steps in order and use words like first, then, as and when.',
+      ],
+      example: { q: 'What is the name for water turning into vapour?', a: 'evaporation', how: 'The Sun heats water, which rises as vapour. That process is evaporation.' },
+    },
+    'g-punct': {
+      summary: 'Colons, semi-colons and dashes give your writing a more sophisticated shape.',
+      points: [
+        'A colon comes after a complete sentence and introduces a list or an explanation.',
+        'A semi-colon joins two main clauses that are closely linked in meaning.',
+        'Dashes or brackets go in a pair around extra information. Both must be there.',
+      ],
+      example: { q: 'Which mark joins two linked main clauses?', a: 'semi-colon', how: 'It joins two clauses that could each stand alone.' },
+    },
+    'g-cohesion': {
+      summary: 'Good writing links its ideas, so the reader can follow each step.',
+      points: [
+        'Adverbials of time say when: later, then, every morning.',
+        'Adverbials of place say where: outside, nearby, above.',
+        'Pronouns such as they, it and she stop you repeating names.',
+      ],
+      example: { q: 'Which word shows a result? "The bus was late, ___ we walked."', a: 'therefore', how: 'Therefore shows that one thing caused the next.' },
+    },
+    'g-prefix': {
+      summary: 'A prefix goes at the start of a word and changes its meaning. A suffix goes at the end and changes its job.',
+      points: [
+        'un- and dis- mean not. re- means again. mis- means wrongly.',
+        'Suffixes such as -ly, -ous and -ation change a word into an adverb, an adjective or a noun.',
+        'Spell the root word first, then add the prefix or suffix.',
+      ],
+      example: { q: 'Add -ly to "happy".', a: 'happily', how: 'Change the y to i, then add -ly.' },
+    },
     'g-verbs': {
       summary: 'Verbs show actions and time. Modal verbs and the passive voice change how the action is shown.',
       points: [
@@ -240,6 +285,11 @@
     'g-speech': 'Forgetting that the comma or full stop goes inside the closing inverted comma.',
     'g-spell': 'Spelling by sound alone. Think about the word\'s root and its tricky letters.',
     'g-verbs': 'Using "have" with the past tense: it should be "I have eaten", not "I have ate".',
+    'r-lighthouse': 'Telling the story you expect, rather than the one the words actually show.',
+    'r-water': 'Copying a whole sentence when the question only asks for one key word.',
+    'g-punct': 'Using a colon in the middle of a sentence, straight after a verb.',
+    'g-cohesion': 'Repeating the same name over and over instead of using a pronoun.',
+    'g-prefix': 'Dropping the y without changing it to i before -ly, or misspelling the root word.',
   };
 
   window.HS_LEARN = { explainers: LEARN, resources: RESOURCES, traps: TRAPS };

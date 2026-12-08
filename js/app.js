@@ -16,14 +16,32 @@
   /* ---------- State (saved on this device) ---------- */
   const defaults = () => ({
     name: 'Hayaat', xp: 0, streak: 0, bestStreak: 0, lastDay: null, dailyGoal: 10, pin: null,
-    lessons: {}, attempts: [], style: null,
+    lessons: {}, attempts: [], style: null, prizes: [],
     pomo: { on: false, workMin: 25, breakMin: 5, phase: 'work', endsAt: null },
   });
+  /* XP prizes. Each one is won once, at the XP total shown. The grown-up hands over the real-world ones. */
+  const PRIZES = [
+    { xp: 100, emoji: '🦉', name: 'Hoot sticker', real: false },
+    { xp: 250, emoji: '🍦', name: 'Ice-cream treat', real: true },
+    { xp: 500, emoji: '🎬', name: 'Pick the family film', real: true },
+    { xp: 1000, emoji: '🎁', name: 'A day out of your choice', real: true },
+  ];
+  const nextPrize = () => PRIZES.find((p) => S.xp < p.xp) || null;
+  function awardPrizes() {
+    if (!Array.isArray(S.prizes)) S.prizes = [];
+    PRIZES.forEach((p) => {
+      if (S.xp >= p.xp && !S.prizes.includes(p.xp)) {
+        S.prizes.push(p.xp);
+        toast(`🏆 Prize won: ${p.emoji} ${p.name}${p.real ? ' (ask a grown-up!)' : ''}`);
+      }
+    });
+  }
   function load() {
     try { return Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return defaults(); }
   }
   let S = load();
   function save() {
+    awardPrizes();
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save on this device'); }
   }
 
@@ -111,6 +129,14 @@
           <p class="eyebrow">Level ${level(S.xp)}</p>
           <h1>Hi ${esc(S.name)}! Ready to learn?</h1>
           <div class="xpbar" aria-label="Progress to next level"><i style="width:${S.xp % 100}%"></i></div>
+          <p class="xp-why">⚡ <b>XP</b> comes from right answers: 10 each, +15 for finishing a lesson, +10 more for 3 stars.</p>
+          ${(() => {
+            const np = nextPrize();
+            const won = (S.prizes || []).map((x) => PRIZES.find((p) => p.xp === x)).filter(Boolean);
+            return `<p class="prize-line">${np
+              ? `🎁 Next prize: ${np.emoji} <b>${esc(np.name)}</b> at ${np.xp} XP (${np.xp - S.xp} to go)`
+              : '🏆 Every prize won!'}${won.length ? ` <span class="won">Won: ${won.map((p) => p.emoji).join(' ')}</span>` : ''}</p>`;
+          })()}
           <p class="muted">${left <= 0 ? "Today's goal is met! 🎉" : `${left} more question${left === 1 ? '' : 's'} for today's goal`}</p>
           ${cont
             ? `<button class="btn primary big" data-act="continue" style="${colours(cont.subj)}">Continue · ${esc(cont.lesson.label)} ▸</button>`
