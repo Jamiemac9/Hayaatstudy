@@ -358,6 +358,42 @@ p { margin: 0; }
 @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
 @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
+/* Tablet and desktop: wider canvas, units in a grid, and on desktop the home screen splits in two */
+@media (min-width: 700px) {
+  .app { max-width: 920px; padding-left: 24px; padding-right: 24px; }
+  .path { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .path > .btn.wide { grid-column: 1 / -1; }
+  .unit { margin-bottom: 0; }
+  .unit .nodes { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .node-wrap.left, .node-wrap.right { transform: none; }
+  #app[data-view="session"] > * { max-width: 680px; margin-left: auto; margin-right: auto; }
+  #app[data-view="learn"] .learn-grid, #app[data-view="map"] .card { max-width: 920px; }
+}
+@media (min-width: 1040px) {
+  .app { max-width: 1240px; }
+  #app[data-view="home"] {
+    display: grid; grid-template-columns: minmax(340px, 400px) 1fr; column-gap: 28px; align-items: start;
+  }
+  #app[data-view="home"] > .topbar { grid-column: 1 / -1; }
+  #app[data-view="home"] > .hero,
+  #app[data-view="home"] > .style-card,
+  #app[data-view="home"] > .modes,
+  #app[data-view="home"] > .subjects,
+  #app[data-view="home"] > .foot { grid-column: 1; }
+  #app[data-view="home"] > .path { grid-column: 2; grid-row: 2 / span 8; position: relative; }
+  #app[data-view="home"] > .hero { position: sticky; top: 14px; }
+  #app[data-view="home"] .modes { grid-template-columns: repeat(2, 1fr); }
+  #app[data-view="home"] .path { grid-template-columns: 1fr; }
+  #app[data-view="home"] .unit .nodes { flex-direction: column; }
+  #app[data-view="home"] .node-wrap.left { transform: translateX(-48px); }
+  #app[data-view="home"] .node-wrap.right { transform: translateX(48px); }
+}
+/* Phone sizes stay single-column; keep tap targets comfortable */
+@media (max-width: 699px) {
+  .node { width: 60px; height: 60px; }
+  .btn { min-height: 48px; }
+}
+
 @media (max-width: 480px) {
   .hero { flex-direction: column-reverse; text-align: center; }
   .hero .xpbar { width: 100%; }

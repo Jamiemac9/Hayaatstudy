@@ -16,7 +16,7 @@
   /* ---------- State (saved on this device) ---------- */
   const defaults = () => ({
     name: 'Hayaat', xp: 0, streak: 0, bestStreak: 0, lastDay: null, dailyGoal: 10, pin: null,
-    lessons: {}, attempts: [], style: null, prizes: [],
+    lessons: {}, attempts: [], style: null, prizes: [], lock: false, leaves: 0,
     pomo: { on: false, workMin: 25, breakMin: 5, phase: 'work', endsAt: null },
   });
   /* XP prizes. Each one is won once, at the XP total shown. The grown-up hands over the real-world ones. */
@@ -821,6 +821,44 @@
     });
   }
 
+  /* ---------- Study lock (grown-up switches it on) ----------
+   A web page cannot stop a tablet switching to another app. So when the lock is on,
+   the app counts every time she leaves it, and on her return it stops until a grown-up
+   enters the PIN. For a real lock use Guided Access (iPad) or Screen Pinning (Android). */
+  let away = false;
+  function showLock() {
+    if ($('#lockov')) return;
+    const d = document.createElement('div');
+    d.id = 'lockov';
+    d.className = 'breakov';
+    d.innerHTML = `<div class="break-card">
+      ${hoot('happy', 'big')}
+      <p class="eyebrow">Study time</p>
+      <h2 class="anime-title">Back to your learning</h2>
+      <p class="muted">The app was left during study time. A grown-up unlocks it to carry on.</p>
+      <button class="btn primary" data-act="unlock">Grown-up: unlock</button>
+    </div>`;
+    document.body.appendChild(d);
+  }
+  function unlockLock() {
+    pinGate().then((ok) => {
+      if (!ok) return;
+      const d = $('#lockov');
+      if (d) d.remove();
+      toast('Unlocked by a grown-up');
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!S.lock) return;
+    if (document.hidden) { away = true; return; }
+    if (away) {
+      away = false;
+      S.leaves = (S.leaves || 0) + 1;
+      save();
+      showLock();
+    }
+  });
+
   /* ---------- Shared API for the grown-up area ---------- */
   const api = {
     state: () => S,
@@ -836,6 +874,7 @@
   /* ---------- Rendering and events ---------- */
   function render() {
     const root = $('#app');
+    root.dataset.view = SESSION ? 'session' : VIEW;
     if (SESSION) renderSession(root);
     else if (VIEW === 'parent') window.HSParent.render(root, api);
     else if (VIEW === 'learn') renderLearn(root);
@@ -851,6 +890,7 @@
     if (el.hasAttribute('data-mode')) return setMode(el.dataset.mode);
     if (el.hasAttribute('data-style')) { STYLE_TALLY.push(el.dataset.style); STYLE_STEP++; return render(); }
     if (el.dataset.act === 'pomo-skip') return pomoSkip();
+    if (el.dataset.act === 'unlock') return unlockLock();
     if (el.hasAttribute('data-opt')) return pickOption(+el.dataset.opt);
     if (el.hasAttribute('data-subj')) { SUBJ = el.dataset.subj; return render(); }
     if (el.hasAttribute('data-lesson')) { openLesson(el.dataset.lesson); return render(); }

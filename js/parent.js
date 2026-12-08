@@ -211,6 +211,12 @@
         <label>Break minutes<input id="p-brk" type="number" min="1" max="30" value="${S.pomo.breakMin}"></label>
         <button class="btn ${S.pomo.on ? 'bad' : 'good'}" data-pa="pomo-toggle">${S.pomo.on ? 'Turn the timer off' : 'Turn the timer on'}</button>
       </section>
+      <section class="card form"><h3>Study lock</h3>
+        <p class="muted">Switch this on for study time. If Hayaat leaves the app, it stops when she comes back until a grown-up enters the PIN. Every time she leaves is counted below.</p>
+        <p>Status: <b>${S.lock ? 'On 🔒' : 'Off'}</b> · Times she left during study: <b>${S.leaves || 0}</b></p>
+        <button class="btn ${S.lock ? 'bad' : 'good'}" data-pa="lock-toggle">${S.lock ? 'Turn the study lock off' : 'Turn the study lock on'}</button>
+        <p class="muted small">A web page cannot fully stop a tablet switching apps. For a real lock, use <b>Guided Access</b> on an iPad (Settings → Accessibility → Guided Access, then triple-click the side or home button), or <b>Screen Pinning</b> on an Android tablet (Settings → Security → Screen pinning).</p>
+      </section>
       <section class="card form"><h3>Learning style</h3>
         <p class="muted">Hayaat's current way of learning: <b>${S.style ? esc(S.style) : 'not chosen yet'}</b>.</p>
         <button class="btn" data-pa="style-reset">Reset learning style</button>
@@ -306,6 +312,13 @@
       api.save();
       input.value = '';
       return api.toast('New PIN saved');
+    }
+
+    if (a === 'lock-toggle') {
+      S.lock = !S.lock;
+      api.save();
+      api.toast(S.lock ? 'Study lock is on' : 'Study lock is off');
+      return api.rerender();
     }
 
     if (a === 'pomo-toggle') {
